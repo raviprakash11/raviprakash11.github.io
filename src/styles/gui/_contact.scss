@@ -1,0 +1,77 @@
+/*------------------------------------------------------------------
+  	[Contact]
+------------------------------------------------------------------*/
+
+#contact {
+	.contact-title {
+		@include font($size: 34px);
+		margin-bottom: 20px;
+	}
+
+	.contact-text {
+		@include font($size: 16px);
+		line-height: 1.7;
+		margin-bottom: 30px;
+	}
+
+	.contact-socials {
+		margin: 30px 0 0;
+		padding: 0;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+
+		@media (max-width: $screen-xs-min) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.contact-card {
+		display: flex;
+		align-items: center;
+		background: $color-white;
+		border-bottom: 3px solid transparent;
+		box-shadow: 0 2px 14px rgba(81, 87, 105, .08);
+		padding: 25px;
+		@include cubic-transition($delay: 0, $duration: 300ms, $property: (all));
+
+		&:hover {
+			border-bottom-color: $color-base;
+			@include translate3d(0, -4px, 0);
+		}
+	}
+
+	.contact-icon {
+		flex: 0 0 auto;
+		@include size(48px);
+		@include font($size: 18px);
+		color: $color-heading;
+		background: rgba(230, 194, 0, .18);
+		border-radius: 50%;
+		text-align: center;
+		line-height: 48px;
+		margin-right: 18px;
+	}
+
+	.contact-body { min-width: 0; }
+
+	.contact-label {
+		@include font($size: 12px, $weight: 600, $family: $font-family-base);
+		color: $color-subtitle;
+		text-transform: uppercase;
+		letter-spacing: 1.5px;
+		margin-bottom: 4px;
+	}
+
+	.contact-value {
+		display: block;
+		@include font($size: 16px, $weight: 600, $family: $font-family-base);
+		color: $color-heading;
+		overflow-wrap: anywhere;
+	}
+
+	a.contact-value:hover { color: $color-link-hover; }
+}
