@@ -1,0 +1,94 @@
+/*------------------------------------------------------------------
+  	[Outcomes: replaces the old "Displaying the Result" banner]
+------------------------------------------------------------------*/
+
+.outcomes {
+	background: rgba(24, 27, 38, .72); // keeps the parallax photo visible but text readable
+	text-align: left;
+
+	.outcomes-head {
+		max-width: 640px;
+		margin-bottom: 55px;
+
+		h2 {
+			@include font($size: 40px);
+			color: $color-white;
+			margin-bottom: 15px;
+		}
+
+		p {
+			@include font($size: 18px);
+			color: $color-white;
+			opacity: .8;
+			margin-bottom: 0;
+		}
+	}
+
+	.outcomes-row {
+		display: flex;
+		flex-wrap: wrap;
+
+		&:before,
+		&:after { display: none; }
+
+		> [class*="col-"] {
+			width: 100%;
+			margin-bottom: 30px;
+
+			@media (min-width: $screen-sm-min) {
+				width: 33.3333%;
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	.outcome {
+		height: 100%;
+		background: rgba(255, 255, 255, .07);
+		border: 1px solid rgba(255, 255, 255, .18);
+		border-top: 3px solid $color-base;
+		padding: 30px;
+		@include cubic-transition($delay: 0, $duration: 300ms, $property: (all));
+
+		&:hover {
+			background: rgba(255, 255, 255, .12);
+			@include translate3d(0, -6px, 0);
+		}
+
+		h3 {
+			@include font($size: 20px);
+			color: $color-white;
+			margin: 25px 0 10px;
+		}
+
+		p {
+			@include font($size: 15px);
+			color: $color-white;
+			opacity: .75;
+			line-height: 1.6;
+			margin-bottom: 0;
+		}
+	}
+
+	.outcome-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.outcome-icon {
+		@include font($size: 30px);
+		color: $color-base;
+	}
+
+	.outcome-num {
+		@include font($size: 14px, $weight: 600, $family: $font-family-base);
+		color: $color-white;
+		opacity: .45;
+		letter-spacing: 2px;
+	}
+}
+
+@media (max-width: $screen-xs-min) {
+	.outcomes .outcomes-head h2 { font-size: 30px; }
+}

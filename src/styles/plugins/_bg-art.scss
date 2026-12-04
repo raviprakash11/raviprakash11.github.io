@@ -1,0 +1,50 @@
+/*------------------------------------------------------------------
+    [Background Art: floating radar hexagons, fixed behind the whole page]
+------------------------------------------------------------------*/
+
+.bg-art {
+    @include position(fixed, $top: 0, $right: 0, $bottom: 0, $left: 0);
+    z-index: 1; // above section backgrounds, below the fixed header (1030) and back-to-top (9)
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-art-radar {
+    position: absolute;
+    height: auto;
+    fill: none;
+    stroke: $color-heading;
+    stroke-width: 1;
+    animation: bg-art-float 15s ease-in-out infinite;
+
+    .bg-art-rings { opacity: .10; }
+
+    .bg-art-fill {
+        fill: $color-base; // brand yellow
+        stroke: none;
+        opacity: .05;
+    }
+}
+
+.bg-art-a {
+    width: min(70vw, 680px);
+    right: -12vw;
+    top: 50%;
+    margin-top: calc(min(70vw, 680px) / -2);
+}
+
+.bg-art-b {
+    width: min(38vw, 340px);
+    left: -8vw;
+    bottom: -6vh;
+    animation-delay: -7s;
+}
+
+@keyframes bg-art-float {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-art-radar { animation: none; }
+}
